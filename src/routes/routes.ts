@@ -1,9 +1,9 @@
 import { lazy } from "react";
 import type { Route } from "../lazy-module/interfaces";
 
-const Lazy1 = lazy(() => import("../lazy-module/pages/LazyPage1"));
-const Lazy2 = lazy(() => import("../lazy-module/pages/LazyPage2"));
-const Lazy3 = lazy(() => import("../lazy-module/pages/LazyPage3"));
+const Lazy1 = lazy(() => import(/* webpackChunkName: "LazyPage1" */"../lazy-module/pages/LazyPage1"));
+const Lazy2 = lazy(() => import(/* webpackChunkName: "LazyPage2" */"../lazy-module/pages/LazyPage2"));
+const Lazy3 = lazy(() => import(/* webpackChunkName: "LazyPage3" */"../lazy-module/pages/LazyPage3"));
 
 export const routes: Route[] = [
     {
