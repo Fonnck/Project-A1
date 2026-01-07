@@ -27,7 +27,7 @@ export const Navigation = () => {
                                 <Route key={path} path={path} element={<Component />} />
                             ))
                         }
-                        <Route path="/*" element={<h1>404 NOT FOUND</h1>} />
+                        {/* <Route path="/*" element={<h1>404 NOT FOUND</h1>} /> */}
                     </Routes>
                 </div>
             </BrowserRouter >
