@@ -1,7 +1,7 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom"
-import { LazyPage1, LazyPage2, LazyPage3 } from "../lazy-module/pages";
 
 import logo from '../assets/react.svg';
+import { routes } from "./routes";
 
 export const Navigation = () => {
     return (
@@ -10,28 +10,21 @@ export const Navigation = () => {
                 <nav>
                     <img src={logo} alt="logo.svg" />
                     <ul>
-                        <li>
-                            <NavLink to="/lazy-page1" className={({ isActive }) => isActive ? "nav-active" : ""}>
-                                LazyPage1
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/lazy-page2" className={({ isActive }) => isActive ? "nav-active" : ""}
-                            >
-                                LazyPage2
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink to="/lazy-page3" className={({ isActive }) => isActive ? "nav-active" : ""} >
-                                LazyPage3
-                            </NavLink>
-                        </li>
+                        {routes.map(({ name, path }) => (
+                            <li key={path}>
+                                <NavLink to={path} className={({ isActive }) => isActive ? "nav-active" : ""}>
+                                    {name}
+                                </NavLink>
+                            </li>
+                        ))}
                     </ul>
                 </nav>
                 <Routes>
-                    <Route path="/lazy-page1" element={<LazyPage1 />} />
-                    <Route path="/lazy-page2" element={<LazyPage2 />} />
-                    <Route path="/lazy-page3" element={<LazyPage3 />} />
+                    {
+                        routes.map(({ path, component: Component }) => (
+                            <Route key={path} path={path} element={<Component />} />
+                        ))
+                    }
                     <Route path="/*" element={<div>404 Not Found</div>} />
                 </Routes>
             </div>
